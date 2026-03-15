@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Archive Access</title>
+
+<style>
+body{
+  background:black;
+  color:#c77dff;
+  font-family:monospace;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  flex-direction:column;
+}
+
+input{
+  background:black;
+  border:1px solid #c77dff;
+  color:#c77dff;
+  padding:8px;
+  font-family:monospace;
+}
+
+button{
+  margin-top:10px;
+  background:#c77dff;
+  border:none;
+  padding:8px 14px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>ENTER ARCHIVE PASSWORD</h2>
+
+<input id="pass" type="password">
+<button onclick="checkPass()">ACCESS</button>
+
+<p id="error"></p>
+
+<script>
+function checkPass(){
+let pass=document.getElementById("pass").value;
+
+if(pass==="8D"){
+window.location.href="loading.html";
+}else{
+document.getElementById("error").innerText="ACCESS DENIED";
+}
+}
+</script>
+
+</body>
+</html>

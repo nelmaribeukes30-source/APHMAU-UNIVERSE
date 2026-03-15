@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<style>
+
+body{
+background:black;
+margin:0;
+overflow:hidden;
+font-family:monospace;
+color:#d18cff;
+}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+opacity:0.59;
+}
+
+.loader{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:24px;
+z-index:2;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="rain"></canvas>
+
+<div class="loader" id="text"></div>
+
+<script>
+
+/* -------- RAINING TEXT -------- */
+
+let words=[
+"ultima",
+"Irene",
+"cursed bloodline",
+"Divine warriors"
+];
+
+let canvas=document.getElementById("rain");
+let ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let columns=canvas.width/150;
+let drops=[];
+
+for(let i=0;i<columns;i++){
+drops[i]=1;
+}
+
+/* rain speed variable */
+let rainSpeed=50;
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#d18cff";
+ctx.font="16px monospace";
+
+for(let i=0;i<drops.length;i++){
+
+let text=words[Math.floor(Math.random()*words.length)];
+
+ctx.fillText(text,i*150,drops[i]*20);
+
+if(drops[i]*20>canvas.height && Math.random()>0.975){
+drops[i]=0;
+}
+
+drops[i]++;
+
+}
+
+}
+
+setInterval(draw,rainSpeed);
+
+
+/* -------- TYPING LOADER -------- */
+
+let messages=[
+"accessing archives...",
+"opening realm barriers...",
+"welcome"
+];
+
+let i=0;
+let j=0;
+
+function type(){
+
+if(i<messages.length){
+
+/* speed up rain when realm barriers open */
+if(messages[i]==="opening realm barriers..."){
+rainSpeed=20;
+}
+
+/* slow rain again on welcome */
+if(messages[i]==="welcome"){
+rainSpeed=50;
+}
+
+if(j<messages[i].length){
+
+document.getElementById("text").innerHTML+=messages[i].charAt(j);
+
+j++;
+
+setTimeout(type,50);
+
+}else{
+
+document.getElementById("text").innerHTML+="<br>";
+
+j=0;
+i++;
+
+setTimeout(type,700);
+
+}
+
+}else{
+
+setTimeout(()=>{
+window.location.href="archive.html"
+},1500)
+
+}
+
+}
+
+type();
+
+</script>
+
+</body>
+</html>
